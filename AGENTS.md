@@ -76,6 +76,25 @@ Están en `ags_scraper/periodico.py` (constantes `EDICIONES`, `SECCIONES`,
 - SR nativo: `32613` (UTM 13N); las consultas devuelven geometría en `4326`
   usando `outSR=4326` / `inSR=4326`.
 
+## Investigaciones de desarrollos
+
+Toda investigación de un fraccionamiento, condominio o desarrollo debe quedar
+guardada sin que el usuario lo pida.
+
+1. Antes de investigar, revisar `docs/` y el tracker de Notion
+   "Desarrollos MX Tracker"; partir de lo que ya exista.
+2. Guardar o actualizar el reporte completo en `docs/<desarrollo>.md`
+   (ejemplo: `docs/zivalia.md`).
+3. Guardar los PDF consultados en `pdfs/<desarrollo>/` (carpeta ignorada por git).
+4. Actualizar la ficha del tracker: propiedades y contenido de la página.
+5. En el reporte, anotar la fecha de la investigación, la fuente y fecha de cada
+   precio, lo que no se pudo reverificar y los pendientes.
+6. No hacer commit salvo que el usuario lo pida.
+
+Las páginas del Periódico Oficial pueden ser imágenes sin texto extraíble. En
+macOS se pueden convertir a PNG con PDFKit (`osascript -l JavaScript`) y leerlas
+como imagen, sin instalar dependencias.
+
 ## Agregar un script nuevo
 
 1. Crear `ags_scraper/<fuente>.py` con su cliente y catálogos.
