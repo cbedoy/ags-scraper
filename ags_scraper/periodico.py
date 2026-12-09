@@ -277,7 +277,7 @@ class PeriodicoOficialClient:
             "IdTomo": "",
             "IdSeccion": _resolve(seccion, SECCIONES) if seccion else "",
             "Contenido": contenido,
-            "indiceActual": max(1, int(pagina)),
+            "indiceActual": (max(1, int(pagina)) - 1) * RESULTS_PER_PAGE + 1,
         }
         return self._unwrap(self._post(SEARCH_ENDPOINT, payload))
 

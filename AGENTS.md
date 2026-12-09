@@ -40,6 +40,8 @@ una búsqueda real contra el endpoint y compara con los resultados del portal.
   - Parámetros: `fipub`, `ffpub` (formato `MM/DD/YYYY HH:MM:SS`), `NombreDocumento`,
     `Contenido`, `IdEdicion`, `IdSeccion`, `IdOrdenGobierno`, `IdTipoPublicacion`,
     `numero`, `indiceActual`.
+  - `indiceActual` es el número del primer registro (1, 501, 1001), no el número
+    de página. El orden entre bloques no es por fecha.
 - Detalle de un periódico: `POST .../Default.aspx/obtenerDetalle` con `{"id": ...}`.
 - PDF: `.../Archivos/{IdPeriodico}.pdf`
 - Visor: `.../web/viewer.html?file=../Archivos/{id}.pdf#page={pagina}`
