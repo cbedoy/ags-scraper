@@ -182,13 +182,14 @@ class ViceaClient:
     # ------------------------------------------------------------ Resultados
 
     def informacion_direccion(self, calle: str, numero: str,
-                              asentamiento: Optional[str] = None) -> List[Dict[str, Any]]:
+                              asentamiento: Optional[str] = None,
+                              limit: int = 50) -> List[Dict[str, Any]]:
         """Dirección -> domicilios encontrados y predios que los intersectan.
 
         Devuelve una lista con un elemento por domicilio; cada uno incluye sus
         atributos, el centroide (lat/lon) y los predios (clave catastral, área).
         """
-        domicilios = self.buscar_direccion(calle, numero, asentamiento)
+        domicilios = self.buscar_direccion(calle, numero, asentamiento, limit=limit)
         resultados: List[Dict[str, Any]] = []
         for feature in domicilios:
             attrs = feature.get("attributes", {})

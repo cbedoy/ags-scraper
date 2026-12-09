@@ -1,0 +1,11 @@
+pyproject.toml
+tests/
+docs/
+pdfs/
+skills/
+.venv/
+.superpowers/
+.mcp-url
+/poe.py
+/vicia.py
+__pycache__/

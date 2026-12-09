@@ -25,6 +25,7 @@ por fuente de datos pública del estado.
 | ------ | ------ | ------ |
 | `poe.py` | Periódico Oficial del Estado de Aguascalientes | ✅ funcional |
 | `vicia.py` | Catastro (visor VICEA / Instituto Registral y Catastral) | ✅ funcional |
+| `ags_scraper/mcp_server.py` | Servidor MCP remoto (Periódico Oficial + Catastro) | ✅ desplegado |
 | *(normateca)* | Normateca estatal | 🔜 planeado |
 
 ## `poe.py` — Periódico Oficial
@@ -130,6 +131,52 @@ m² y régimen.
 `4` cosio, `5` jesus maria, `6` pabellon de arteaga, `7` rincon de romos,
 `8` san jose de gracia, `9` tepezala, `10` el llano, `11` san francisco de los
 romo.
+
+## Servidor MCP remoto
+
+`ags_scraper/mcp_server.py` expone las mismas consultas como servidor MCP
+(HTTP) para usarlas desde claude.ai, incluido el celular. Se despliega en
+Vercel (`index.py`) y requiere Python 3.13 y la dependencia `mcp`
+(`requirements.txt`); el resto del repositorio sigue sin dependencias.
+
+### Herramientas (solo lectura)
+
+| Herramienta | Qué hace |
+| ----------- | -------- |
+| `buscar_periodico` | Busca periódicos por título, contenido, fechas o tipo de publicación; devuelve los más recientes primero, con paginación (`pagina`, `limite`). |
+| `detalle_periodico` | Documentos de un periódico, con enlace al PDF en la página indicada. |
+| `buscar_direccion` | Domicilios del catastro por calle y número, con predios y clave catastral. |
+| `buscar_colonias` | Colonias o fraccionamientos por nombre. |
+| `buscar_calles` | Calles por nombre, opcionalmente dentro de una colonia. |
+
+Si el visor VICEA está caído, las herramientas de catastro responden con un
+aviso de «no disponible» en vez de resultados vacíos.
+
+### Despliegue
+
+```bash
+openssl rand -hex 24                     # secreto de la URL
+vercel link                              # proyecto ags-scraper-mcp
+vercel env add MCP_SECRET production     # pegar el secreto
+vercel deploy --prod
+```
+
+El endpoint es `https://<dominio>/<MCP_SECRET>/mcp`; cualquier otra ruta
+responde 404. El secreto va en la ruta, así que trata la URL como contraseña y
+guárdala en `.mcp-url` (ignorado por git). `build_app` rechaza secretos de
+menos de 32 caracteres.
+
+### Agregar el conector
+
+En claude.ai: Configuración → Conectores → Agregar conector personalizado,
+pega la URL de `.mcp-url` y no configures inicio de sesión.
+
+### Pruebas
+
+```bash
+uv venv -p 3.13 .venv && uv pip install -p .venv/bin/python -r requirements.txt
+.venv/bin/python -m unittest discover -v
+```
 
 ## Notas técnicas
 
