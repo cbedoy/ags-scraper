@@ -193,9 +193,14 @@ uv venv -p 3.13 .venv && uv pip install -p .venv/bin/python -r requirements.txt
 
 ## Uso con un agente / skill
 
-Se incluyen skills en `skills/` (`periodico-oficial` y `vicia-catastro`) que
-documentan cómo un agente puede usar estos scripts. Cópialos a tu directorio de
-skills para registrarlos.
+Se incluyen skills en `skills/` (`periodico-oficial`, `vicia-catastro` y
+`abcrenova-datasources`) que documentan cómo un agente puede usar estos
+scripts. Cópialos a tu directorio de skills para registrarlos.
+
+`abcrenova-datasources` es distinta a las otras dos: en vez de consultar una
+fuente pública oficial, consulta el backend del sitio propio del usuario
+(abcrenova.com — Supabase + endpoints PHP), con fines de auditoría/depuración
+de ese proyecto. Ver `skills/abcrenova-datasources/SKILL.md`.
 
 ## Contribuir
 
